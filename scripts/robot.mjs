@@ -3,7 +3,7 @@
 // Descubrir, folders, and which references go in each folder. Run by .github/workflows/agregar.yml.
 //
 // The issue body ends with a ```json block: { adds: [{url, folders}], removes: [id], favs: [{link,
-// name, source, image, cats, desc, folders}], folders: {add: [{id, name}], rename: [{id, name}],
+// name, source, image, cats, desc, folders, at}], folders: {add: [{id, name}], rename: [{id, name}],
 // remove: [id]}, refs: {refId: [folderId]}, resAdds: [{area, url, category}], resRemoves: [{area, id}] }.
 // res* are the resource sites of each area (graphic: mockups, textures, logos, fonts…; sound: sound
 // banks…). Applying it twice changes nothing.
@@ -93,12 +93,16 @@ async function main() {
   const setFolders = (r, ids) => { if (ids.length) r.folders = ids; else delete r.folders; };
 
   /* references taken out */
+  // ★ sites taken out are remembered in "unsaved" (link and when), so a device that still keeps the
+  // ★ in its own storage drops it instead of showing it or sending it back (app.js UNSAVED)
+  const unsaved = new Map(arr(data.unsaved).filter(u => u && u.link).map(u => [u.link, str(u.at)]));
   const goneShots = [];
   for (const id of arr(ch.removes)) {
     const i = data.refs.findIndex(r => r.id === id);
     if (i < 0) continue;
     const [r] = data.refs.splice(i, 1);
     goneShots.push(...arr(r.shots));
+    if (r.gallery && r.url) unsaved.set(r.url, new Date().toISOString());
     reply.push(`Saqué **${r.name}**`);
   }
 
@@ -186,8 +190,12 @@ async function main() {
   for (const f of arr(ch.favs)) {
     const link = urlOf(f && f.link);
     if (!link) continue;
-    const same = [...fresh, ...data.refs].find(r => r.url === link);
-    if (same) { setFolders(same, okFolders([...arr(same.folders), ...arr(f.folders)])); continue; }
+    // Already saved: its folders are whatever data.js says (a device sending an old copy of its ★
+    // list must not put it back in folders it was moved out of); folder changes come in "refs"
+    if ([...fresh, ...data.refs].some(r => r.url === link)) continue;
+    // Taken out of Guardadas after this ★ was made: an old copy, not a new save
+    if (unsaved.has(link) && !(Number(f.at) > Date.parse(unsaved.get(link)))) continue;
+    unsaved.delete(link);
     const name = str(f.name || f.title).slice(0, 80) || hostOf(link);
     const source = str(f.source).slice(0, 40), image = urlOf(f.image), cats = arr(f.cats).map(str).filter(Boolean).slice(0, 5), desc = str(f.desc).slice(0, 400);
     const ids = taken();
@@ -219,6 +227,11 @@ async function main() {
   }
   for (const r of data.refs) if (r.folders) setFolders(r, r.folders.filter(id => !goneFolders.has(id)));
   if (moved) reply.push(`Cambié de carpeta ${moved} ${moved === 1 ? 'referencia' : 'referencias'}`);
+
+  // The newest 300 are plenty: a device that's been closed longer than that just shows the ★ again
+  if (unsaved.size || Array.isArray(data.unsaved)) {
+    data.unsaved = [...unsaved].map(([link, at]) => ({ link, at })).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 300);
+  }
 
   /* write it back, folders right after "updated" */
   const next = {};

@@ -90,6 +90,21 @@
     p.folderAdds = (Array.isArray(p.folderAdds) ? p.folderAdds : []).filter(f => f && f.id && f.name && !inData(f.id));
     for (const [id, name] of Object.entries(p.folderRenames || {})) if (!inData(id) || inData(id).name === name) delete p.folderRenames[id];
     p.folderRemoves = arr(p.folderRemoves).filter(id => inData(id));
+    // A folder made here that data.js now has under the same name (made on another device, or uploaded
+    // with another id) becomes that one, and whatever was in it here moves along
+    const merged = {};
+    p.folderAdds = p.folderAdds.filter(f => {
+      const same = DATA_FOLDERS.find(d => !p.folderRemoves.includes(d.id) && norm(p.folderRenames[d.id] || d.name) === norm(f.name));
+      if (same) merged[f.id] = same.id;
+      return !same;
+    });
+    if (Object.keys(merged).length) {
+      const move = list => [...new Set(arr(list).map(id => merged[id] || id))];
+      for (const id of Object.keys(p.refs || {})) p.refs[id] = move(p.refs[id]);
+      for (const key of ['added', 'saved']) store.set(key, arr2(store.get(key, [])).map(x => (x && x.folders ? Object.assign(x, { folders: move(x.folders) }) : x)));
+      const open = store.get('folder', null);
+      if (merged[open]) store.set('folder', merged[open]);
+    }
     for (const [id, list] of Object.entries(p.refs || {})) {
       const r = ALL_REFS.find(x => x.id === id);
       if (!r || sameSet(arr(list), arr(r.folders))) delete p.refs[id];
@@ -333,7 +348,7 @@
     if (HIDDEN.size) ch.removes = [...HIDDEN];
     const favs = L.saved.filter(s => !inRefs(s.link)).map(s => ({
       link: s.link, name: s.name || s.title, source: s.source || '', image: s.image || '', cats: arr(s.cats).slice(0, 5),
-      desc: String(s.desc || s.tagline || '').slice(0, 200), folders: okIds(s.folders),
+      desc: String(s.desc || s.tagline || '').slice(0, 200), folders: okIds(s.folders), at: s.at || 0,
     }));
     if (favs.length) ch.favs = favs;
     const fo = {};
@@ -493,22 +508,37 @@
   // A reference from data.js: hidden here at once, and the issue that opens lets the robot
   // delete it everywhere. Undo only brings it back on this device.
   function removeRef(r) {
-    confirmBox(`¿Sacar ${r.name} de Referencias? Después tocá Create en GitHub para sacarla de todos tus dispositivos.`, 'Sí, sacar', () => {
-      HIDDEN.add(r.id);
+    confirmBox(`¿Sacar ${r.name} de Referencias? Después tocá Create en GitHub para sacarla de todos tus dispositivos.`, 'Sí, sacar', () => hideRef(r));
+  }
+  function hideRef(r) {
+    HIDDEN.add(r.id);
+    store.set('removed', [...HIDDEN]);
+    syncRefs();
+    const wasInMix = S.mix.delete(r.id);
+    store.set('mix', [...S.mix]);
+    upload();
+    if (S.sheet) requestClose();
+    render();
+    renderLive();
+    toast('Sacada. En GitHub tocá Create', { label: 'Deshacer', fn: () => {
+      HIDDEN.delete(r.id);
       store.set('removed', [...HIDDEN]);
       syncRefs();
-      const wasInMix = S.mix.delete(r.id);
-      store.set('mix', [...S.mix]);
-      upload();
-      if (S.sheet) requestClose();
+      if (wasInMix) { S.mix.add(r.id); store.set('mix', [...S.mix]); }
       render();
-      toast('Sacada. En GitHub tocá Create', { label: 'Deshacer', fn: () => {
-        HIDDEN.delete(r.id);
-        store.set('removed', [...HIDDEN]);
-        syncRefs();
-        if (wasInMix) { S.mix.add(r.id); store.set('mix', [...S.mix]); }
-        render();
-      } });
+      renderLive();
+    } });
+  }
+  // ★ on a saved site, in Referencias or Descubrir: asks first, then takes it out of Guardadas.
+  // One saved only here just leaves; one the robot already uploaded goes everywhere through GitHub.
+  function unsave(link, name) {
+    const local = L.saved.find(s => s.link === link);
+    const uploaded = REFS.find(r => r.url === link);
+    if (!local && !uploaded) return;
+    if (uploaded && !uploaded.gallery && !local) { removeRef(uploaded); return; } // a reference of its own
+    const label = name || (uploaded && uploaded.name) || (local && (local.name || local.title)) || 'esta web';
+    confirmBox(`¿Sacar ${label} de Guardadas?${local ? '' : ' Después tocá Create en GitHub para sacarla de todos tus dispositivos.'}`, 'Sí, sacar', () => {
+      if (local) { if (S.sheet) requestClose(); saveSite({ link }, null); } else hideRef(uploaded);
     });
   }
   function removeAdded(url) {
@@ -786,9 +816,13 @@
     const inMix = S.mix.has(r.id);
     const hexes = arr(r.palette).map(hexOf).filter(Boolean).slice(0, 6);
     const fonts = arr(r.fonts).map(fontName).filter(Boolean);
+    const shot = h('button', { class: 'shot', type: 'button', 'aria-label': 'Ver ' + r.name, 'data-key': 'card:' + r.id, onclick: e => openDetail(r.id, e.currentTarget) },
+      imgA || placeholder(r.name, r.palette), imgB, r.atus ? h('span', { class: 'badge' }, 'Atus') : r.pending ? h('span', { class: 'badge' }, 'Nueva') : null);
+    // Saved sites (★ from Descubrir) carry their star: tapping it takes them out of Guardadas
+    const saved = r.gallery || (r.fav && !r.pending);
     return h('article', { class: 'card' },
-      h('button', { class: 'shot', type: 'button', 'aria-label': 'Ver ' + r.name, 'data-key': 'card:' + r.id, onclick: e => openDetail(r.id, e.currentTarget) },
-        imgA || placeholder(r.name, r.palette), imgB, r.atus ? h('span', { class: 'badge' }, 'Atus') : r.pending ? h('span', { class: 'badge' }, 'Nueva') : r.fav ? h('span', { class: 'badge' }, '★') : null),
+      saved ? h('div', { class: 'shot-wrap', 'data-pour': 'below contain' }, shot,
+        h('button', { class: 'save on', type: 'button', 'aria-label': 'Sacar de guardadas', 'data-key': 'unsave:' + r.id, 'data-tip': 'Sacar de guardadas', onclick: () => unsave(r.url, r.name) }, '★')) : shot,
       h('div', { class: 'card-head' }, h('h3', null, r.name), r.url ? h('span', { class: 'dom' }, r.fav || r.gallery ? r.source || host(r.url) : host(r.url)) : null),
       (hexes.length || fonts.length) ? h('div', { class: 'card-dna' },
         hexes.length ? h('span', { class: 'sws' }, hexes.map(x => h('i', { style: { background: x } }))) : null,
@@ -1176,8 +1210,11 @@
     clearConfirm: false, rendered: false,
   };
 
-  // ★ sites the robot already put in data.js leave this device's list
-  L.saved = L.saved.filter(s => s && s.link && !ALL_REFS.some(r => r.url === s.link));
+  // ★ sites the robot already put in data.js leave this device's list, and so do the ones taken out
+  // of Guardadas on another device (data.js "unsaved"), unless they were saved again here after that
+  const UNSAVED = new Map(arr2(DATA && DATA.unsaved).filter(u => u && u.link).map(u => [u.link, Date.parse(u.at) || 0]));
+  const takenOut = s => UNSAVED.has(s.link) && !(s.at > UNSAVED.get(s.link));
+  L.saved = L.saved.filter(s => s && s.link && !ALL_REFS.some(r => r.url === s.link) && !takenOut(s));
   store.set('saved', L.saved);
   const isSaved = link => L.saved.some(s => s.link === link) || REFS.some(r => r.url === link);
 
@@ -1444,12 +1481,9 @@
   }
 
   // Starred sites become references (see favRefs), so Referencias and Mezclar refresh too
-  // ★: saving asks for a folder first (when there are folders); taking it out of a site the robot
-  // already uploaded goes through "Sacar", the same as in Referencias
+  // ★: saving asks for a folder first (when there are folders); taking it out asks to confirm
   function toggleSave(it) {
-    const uploaded = REFS.find(r => r.url === it.link);
-    if (uploaded && !L.saved.some(s => s.link === it.link)) { removeRef(uploaded); return; }
-    if (L.saved.some(s => s.link === it.link)) { saveSite(it, null); return; }
+    if (isSaved(it.link)) { unsave(it.link, it.name || it.title); return; }
     if (!folderList().length) { saveSite(it, []); return; }
     openPick(it);
   }
@@ -1461,8 +1495,9 @@
       S.mix.delete('fav:' + it.link);
       store.set('mix', [...S.mix]);
     } else {
+      // "at" tells a new save apart from an old copy of one taken out on another device (see UNSAVED)
       L.saved = [{ link: it.link, title: it.title, name: it.name || '', source: it.source, image: it.image || '', date: it.date || '',
-        cats: arr(it.cats).slice(0, 5), desc: it.desc || '', tagline: it.tagline || '', folders }, ...L.saved];
+        cats: arr(it.cats).slice(0, 5), desc: it.desc || '', tagline: it.tagline || '', folders, at: Date.now() }, ...L.saved];
     }
     store.set('saved', L.saved);
     L.clearConfirm = false;
