@@ -13,33 +13,14 @@ window.ATUS_DATA = {
     },
     {
       "id": "propia",
+      "name": "Atus"
+    },
+    {
+      "id": "propia-2",
       "name": "Propia"
     }
   ],
   "refs": [
-    {
-      "id": "product",
-      "name": "Product",
-      "url": "https://minimal.gallery/product/",
-      "rubro": "",
-      "atus": false,
-      "tags": [],
-      "likes": "",
-      "avoid": "",
-      "shots": ["https://minimal.gallery/wp-content/uploads/2024/10/studio-product.com_-768x427.png"],
-      "fonts": [],
-      "palette": [],
-      "layout": "",
-      "motion": "",
-      "stack": "",
-      "dna": "",
-      "prompt": "Diseñá una web con la dirección visual de Product (https://minimal.gallery/product/).\nLa guardé de Minimal Gallery (temas: Agency, Editorial).\nAbrí la web y tomá su tipografía, paleta, layout y movimiento como dirección.\nAdaptalo a: [tu proyecto].",
-      "source": "Minimal Gallery",
-      "cats": ["Agency","Editorial"],
-      "desc": "",
-      "gallery": true,
-      "folders": ["propia"]
-    },
     {
       "id": "ai-in-design-report-2026",
       "name": "Ai in Design Report 2026",
@@ -61,7 +42,7 @@ window.ATUS_DATA = {
       "cats": ["Magazine / Newspaper / Blog","Business & Corporate","Design Agencies","Colorful","Data Visualization"],
       "desc": "",
       "gallery": true,
-      "folders": ["propia"]
+      "folders": ["propia-2"]
     },
     {
       "id": "outsource-consultants-inc",
@@ -84,7 +65,7 @@ window.ATUS_DATA = {
       "cats": ["Business & Corporate","Institutions","Typography","Menu - Vertical","Filters and Effects"],
       "desc": "",
       "gallery": true,
-      "folders": ["propia"]
+      "folders": ["propia-2"]
     },
     {
       "id": "eleos",
@@ -107,7 +88,7 @@ window.ATUS_DATA = {
       "cats": ["Architecture","Big Background Images","Illustration","Real Estate","Social responsibility"],
       "desc": "",
       "gallery": true,
-      "folders": ["propia"]
+      "folders": ["propia-2"]
     },
     {
       "id": "employers-lawyer",
@@ -130,7 +111,7 @@ window.ATUS_DATA = {
       "cats": ["Business & Corporate","Big Background Images","Clean","Minimal","Typography"],
       "desc": "",
       "gallery": true,
-      "folders": ["propia"]
+      "folders": ["propia-2"]
     },
     {
       "id": "guillaume-beaulieu",
@@ -589,5 +570,11 @@ window.ATUS_DATA = {
     "rules": ["Grotesk protagonista a tamaño enorme con tracking negativo (Neue Montreal, Neue Haas, Diatype, Switzer, Poppins): 10 de 15.","Contraste de pesos dentro de una misma familia, fino contra bold (Julia Marro, Cactus).","Base casi monocroma con un único acento: lima o verde ácido en 5 de 15 (Room & Pillar, Varsity, Julia Marro, Cactus, Analogue).","El portfolio como objeto o metáfora: pared de televisores, sistema operativo de los 90, discos 3D, fotolibro escaneado (4 de 15).","Humor y juego: 6 de 15 (Cactus, Analogue, Studio Monstro, Pesselev, Sumner Howells, Ronda).","Fotografía editorial a sangre, muchas veces en blanco y negro: 5 de 15.","Grano o textura sobre fondos lisos: 5 de 15 (Juan Mora, Mersi, Julia Marro, Cactus, A24).","Metadata como diseño: fecha y hora en vivo, fichas técnicas con líneas de 1px, contadores (01/05), etiquetas entre paréntesis o corchetes en mono.","Grillas suizas marcadas con líneas de 1px (Varsity, Juan Mora, Mersi, A24).","Scroll suave y animación cuidada: Lenis en 7 de 15 y GSAP en 7 de 15."],
     "avoid": ["Intros, tutoriales y loaders largos antes de ver el contenido (Ledup, Pesselev).","Diseño con cara de IA: cards redondeadas con sombra, gradientes, todo centrado, etiquetas en mayúscula arriba de cada sección.","Más de un color de acento compitiendo.","Fuentes por defecto sin carácter (Inter, Arial) como protagonistas."],
     "brief": "Diseñá con el gusto de Atus:\n- Tipografía protagonista: una grotesk neo (PP Neue Montreal, Neue Haas Grotesk, ABC Diatype; en Google Fonts: Host Grotesk, Hanken Grotesk o Poppins) a tamaño grande con tracking negativo (-0.03em a -0.04em). Contraste de pesos dentro de la misma familia (200 contra 700). Mono chica para datos y etiquetas.\n- Color: base casi monocroma (negro cálido entre #0A0A0B y #1A1A1A, o blanco roto como #F2EFEA) con UN solo acento fuerte (lima o verde ácido tipo #8EDB2E o #DBFD85, o un tono tierra si el rubro lo pide). Sin gradientes.\n- Imagen: fotografía editorial a sangre, en blanco y negro o con grano; textura sutil de ruido sobre fondos lisos.\n- Grilla: suiza, con líneas de 1px que dividen paneles; columnas asimétricas; mucho aire.\n- Detalles: metadata como diseño (fecha, hora, fichas técnicas, contadores 01/05, etiquetas entre paréntesis o corchetes en mono chica).\n- Concepto: si es un portfolio, buscale una metáfora (un objeto, un sistema operativo, un libro) y un chiste bien resuelto.\n- Movimiento: scroll suave (Lenis) + GSAP; texto que entra por línea o por palabra; hovers que cambian la imagen; transiciones de 200 a 600 ms con ease-out. Sin intros ni loaders largos.\n- Tono: sobrio y premium, con un detalle que te frena (un logo con textura, una palabra en otra tipografía, un objeto 3D o retro).\n- Evitar: cards redondeadas con sombra, etiquetas en mayúscula en cada sección, todo centrado, íconos genéricos, más de un acento."
-  }
+  },
+  "unsaved": [
+    {
+      "link": "https://minimal.gallery/product/",
+      "at": "2026-12-04T17:19:36.463Z"
+    }
+  ]
 };
