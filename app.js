@@ -1649,5 +1649,36 @@
     applyHash();
   }
 
+  /* ---------- changes made on another device ---------- */
+  // What's saved from the phone reaches GitHub in a minute or two, but a tab that was already open,
+  // or the browser's 10-minute copy of the page, keeps showing the old list. So the page asks GitHub
+  // for itself again on load and whenever it comes back into view; if its files changed, it reloads
+  // (or offers to, when you're in the middle of something).
+  const pageFiles = srcs => srcs.filter(s => /^(data|app|botones)\.js\?v=/.test(s)).sort().join(' ');
+  const RUNNING = pageFiles($$('script[src]').map(s => s.getAttribute('src')));
+  let checking = false, lastCheck = 0;
+  const busy = () => !!(S.sheet || S.q || document.querySelector('dialog[open]') || isTyping(document.activeElement));
+  async function checkUpdate(comingBack) {
+    if (checking || !RUNNING || location.protocol === 'file:' || Date.now() - lastCheck < 15000) return;
+    checking = true;
+    lastCheck = Date.now();
+    try {
+      // 'reload' skips the browser's copy and stores the fresh page, so the reload below shows it too
+      const res = await fetch(location.href.split('#')[0], { cache: 'reload' });
+      if (!res.ok) return;
+      const latest = pageFiles([...(await res.text()).matchAll(/src="([^"]+)"/g)].map(m => m[1]));
+      if (!latest || latest === RUNNING) return;
+      const reload = () => { try { sessionStorage.setItem('atus-update', latest); } catch {} location.reload(); };
+      let tried = null;
+      try { tried = sessionStorage.getItem('atus-update'); } catch {}
+      if (comingBack && !busy() && tried !== latest) reload();
+      else toast('Hay cambios nuevos', { label: 'Actualizar', fn: reload });
+    } catch { /* offline: try again next time */ } finally { checking = false; }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(true); });
+  window.addEventListener('focus', () => checkUpdate(true));
+  setInterval(() => { if (document.visibilityState === 'visible') checkUpdate(false); }, 3 * 60000);
+
   boot();
+  checkUpdate(true);
 })();
