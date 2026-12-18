@@ -554,7 +554,7 @@
   // One list per area in data.js ("graphic", "sound"). Same idea as references: adding or taking one
   // out shows here at once and goes up with "Subir" (the robot screenshots new ones).
   const AREAS = {
-    graphic: { label: 'Graphic design', order: ['Mockups', 'Texturas', 'Logos', 'Tipografías', 'Colores'] },
+    graphic: { label: 'Graphic design', order: ['Mockups', 'Texturas', 'Logos', 'Tipografías', 'Colores', '3D', 'Archivos'] },
     sound: { label: 'Sound design', order: ['Efectos', 'Música', 'Ambientes', 'Voces'] },
   };
   const isArea = t => typeof t === 'string' && Object.prototype.hasOwnProperty.call(AREAS, t);

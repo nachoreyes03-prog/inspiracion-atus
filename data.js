@@ -553,6 +553,22 @@ window.ATUS_DATA = {
       "category": "Colores",
       "note": "Paletas de tres o cuatro colores con sus hex y nombres absurdos.",
       "shots": ["img/g-colorslol.jpg"]
+    },
+    {
+      "id": "g-pardall",
+      "name": "Pardall Games",
+      "url": "https://library.pardallgames.com/",
+      "category": "3D",
+      "note": "Museo de modelos 3D de juegos de PS1, N64 y Saturn: personajes, objetos, escenarios y efectos de 26 juegos. Los girás en el navegador y ves sus texturas y animaciones. Ideal para el look low poly y Y2K.",
+      "shots": ["img/g-pardall.jpg"]
+    },
+    {
+      "id": "g-internetarchive",
+      "name": "Internet Archive",
+      "url": "https://archive.org/",
+      "category": "Archivos",
+      "note": "Archivo gratis de casi todo: revistas, zines, libros, videos, música, software y webs viejas (Wayback Machine). Para buscar material y referencias de época.",
+      "shots": ["img/g-internetarchive.jpg"]
     }
   ],
   "sound": [
