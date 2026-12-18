@@ -523,6 +523,14 @@ window.ATUS_DATA = {
       "shots": ["img/g-logobook.jpg"]
     },
     {
+      "id": "g-titlescream",
+      "name": "Title Scream",
+      "url": "https://titlescream.cameronaskin.com/",
+      "category": "Logos",
+      "note": "Pantallas de título de juegos de 8 y 16 bits, animadas, que se filtran por consola, editorial y etiqueta. Lettering y logos retro para inspirarse.",
+      "shots": ["img/g-titlescream.jpg"]
+    },
+    {
       "id": "g-uncut",
       "name": "Uncut",
       "url": "https://uncut.wtf/",
@@ -563,12 +571,36 @@ window.ATUS_DATA = {
       "shots": ["img/g-pardall.jpg"]
     },
     {
+      "id": "g-katamari",
+      "name": "Katamari Object Library",
+      "url": "https://katamari.andrew-boylan.com/",
+      "category": "3D",
+      "note": "Los 1.680 objetos de Katamari Damacy y We Love Katamari en 3D, en una ventana tipo Windows XP. Los girás, los marcás como favoritos y los bajás en GLB con sus texturas.",
+      "shots": ["img/g-katamari.jpg"]
+    },
+    {
       "id": "g-internetarchive",
       "name": "Internet Archive",
       "url": "https://archive.org/",
       "category": "Archivos",
       "note": "Archivo gratis de casi todo: revistas, zines, libros, videos, música, software y webs viejas (Wayback Machine). Para buscar material y referencias de época.",
       "shots": ["img/g-internetarchive.jpg"]
+    },
+    {
+      "id": "g-arcadeflyers",
+      "name": "The Arcade Flyer Archive",
+      "url": "https://flyers.arcade-museum.com/",
+      "category": "Archivos",
+      "note": "Miles de folletos de arcade y pinball escaneados, de los 70 en adelante. Se buscan por año, fabricante y región. Ilustración aerografiada y diagramación de época.",
+      "shots": ["img/g-arcadeflyers.jpg"]
+    },
+    {
+      "id": "g-winamp",
+      "name": "Winamp Skin Museum",
+      "url": "https://skins.webamp.org/",
+      "category": "Archivos",
+      "note": "Más de 100.000 skins de Winamp que probás en el navegador. Interfaces Y2K, cromados y pixel art.",
+      "shots": ["img/g-winamp.jpg"]
     }
   ],
   "sound": [
