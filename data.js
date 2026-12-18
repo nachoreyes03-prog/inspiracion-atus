@@ -563,22 +563,6 @@ window.ATUS_DATA = {
       "shots": ["img/g-colorslol.jpg"]
     },
     {
-      "id": "g-pardall",
-      "name": "Pardall Games",
-      "url": "https://library.pardallgames.com/",
-      "category": "3D",
-      "note": "Museo de modelos 3D de juegos de PS1, N64 y Saturn: personajes, objetos, escenarios y efectos de 26 juegos. Los girás en el navegador y ves sus texturas y animaciones. Ideal para el look low poly y Y2K.",
-      "shots": ["img/g-pardall.jpg"]
-    },
-    {
-      "id": "g-katamari",
-      "name": "Katamari Object Library",
-      "url": "https://katamari.andrew-boylan.com/",
-      "category": "3D",
-      "note": "Los 1.680 objetos de Katamari Damacy y We Love Katamari en 3D, en una ventana tipo Windows XP. Los girás, los marcás como favoritos y los bajás en GLB con sus texturas.",
-      "shots": ["img/g-katamari.jpg"]
-    },
-    {
       "id": "g-internetarchive",
       "name": "Internet Archive",
       "url": "https://archive.org/",
@@ -601,6 +585,32 @@ window.ATUS_DATA = {
       "category": "Archivos",
       "note": "Más de 100.000 skins de Winamp que probás en el navegador. Interfaces Y2K, cromados y pixel art.",
       "shots": ["img/g-winamp.jpg"]
+    },
+    {
+      "id": "g-cosmos-zines",
+      "name": "90s zine covers (Cosmos)",
+      "url": "https://www.cosmos.so/design/90s-zine-covers",
+      "category": "Archivos",
+      "note": "Colección de Cosmos con tapas de revistas de los 90: Ray Gun, The Face, i-D, Dazed & Confused, Interview, NME. Logos enormes, tipografía rota y fotos editoriales. Para tapas, posters y piezas editoriales.",
+      "shots": ["img/g-cosmos-zines.jpg"]
+    }
+  ],
+  "models": [
+    {
+      "id": "m-pardall",
+      "name": "Pardall Games",
+      "url": "https://library.pardallgames.com/",
+      "category": "Modelos",
+      "note": "Museo de modelos 3D de juegos de PS1, N64 y Saturn: personajes, objetos, escenarios y efectos de 26 juegos. Los girás en el navegador y ves sus texturas y animaciones. Ideal para el look low poly y Y2K.",
+      "shots": ["img/m-pardall.jpg"]
+    },
+    {
+      "id": "m-katamari",
+      "name": "Katamari Object Library",
+      "url": "https://katamari.andrew-boylan.com/",
+      "category": "Modelos",
+      "note": "Los 1.680 objetos de Katamari Damacy y We Love Katamari en 3D, en una ventana tipo Windows XP. Los girás, los marcás como favoritos y los bajás en GLB con sus texturas.",
+      "shots": ["img/m-katamari.jpg"]
     }
   ],
   "sound": [

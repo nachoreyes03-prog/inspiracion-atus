@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261104-1">
+<link rel="stylesheet" href="styles.css?v=20261218-3">
 <link rel="stylesheet" href="botones.css?v=20261104-1">
 </head>
 <body>
@@ -22,6 +22,7 @@
     <div class="modes" role="group" aria-label="Sección">
       <button class="mode" type="button" data-mode="web" aria-pressed="true">Web<span class="m-long"> design</span></button>
       <button class="mode" type="button" data-mode="graphic" aria-pressed="false">Graphic<span class="m-long"> design</span></button>
+      <button class="mode" type="button" data-mode="models" aria-pressed="false">3D<span class="m-long"> design</span></button>
       <button class="mode" type="button" data-mode="sound" aria-pressed="false">Sound<span class="m-long"> design</span></button>
     </div>
     <nav class="tabs" role="tablist" aria-label="Secciones">
@@ -99,6 +100,16 @@
     <div class="grid" id="graphic-grid"></div>
   </section>
 
+  <section class="view wrap" id="view-models" role="tabpanel" aria-label="3D design" hidden>
+    <div class="toolbar">
+      <div class="g-head">
+        <div class="frow scroll-row" id="models-cats"></div>
+        <div data-pour="below"><button class="btn solid" type="button" id="models-add" data-tip="Pegá el link de un recurso">+ Agregar</button></div>
+      </div>
+    </div>
+    <div class="grid" id="models-grid"></div>
+  </section>
+
   <section class="view wrap" id="view-sound" role="tabpanel" aria-label="Sound design" hidden>
     <div class="toolbar">
       <div class="g-head">
@@ -169,8 +180,8 @@
 </dialog>
 
 <!-- The ?v= number changes on every update so phones never mix an old app.js with a new page -->
-<script src="data.js?v=20261218-2"></script>
+<script src="data.js?v=20261218-3"></script>
 <script src="botones.js?v=20261104-1"></script>
-<script src="app.js?v=20261218-1"></script>
+<script src="app.js?v=20261218-3"></script>
 </body>
 </html>

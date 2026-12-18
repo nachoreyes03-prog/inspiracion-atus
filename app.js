@@ -276,9 +276,9 @@
   const promptOf = r => (typeof r.prompt === 'string' && r.prompt.trim()) ? r.prompt.trim() : buildPrompt(r);
 
   /* ---------- tabs + url ---------- */
-  // 'graphic' and 'sound' are the Graphic and Sound design parts of the site; the other four are Web design
-  const TABS = ['refs', 'discover', 'mix', 'taste', 'graphic', 'sound'];
-  const TAB_HASH = { refs: 'referencias', discover: 'descubrir', mix: 'mezclar', taste: 'gusto', graphic: 'grafico', sound: 'sonido' };
+  // 'graphic', 'models' and 'sound' are the Graphic, 3D and Sound design parts of the site; the other four are Web design
+  const TABS = ['refs', 'discover', 'mix', 'taste', 'graphic', 'models', 'sound'];
+  const TAB_HASH = { refs: 'referencias', discover: 'descubrir', mix: 'mezclar', taste: 'gusto', graphic: 'grafico', models: '3d', sound: 'sonido' };
   const tabFromHash = hash => TABS.find(t => '#' + TAB_HASH[t] === hash) || null;
   const setHash = hash => { try { history.replaceState(history.state, '', hash); } catch { /* file:// quirks */ } };
 
@@ -324,7 +324,7 @@
   // colors and adds it to data.js; from then on the real reference replaces the local copy.
   const REPO = 'nachoreyes03-prog/inspiracion-atus';
   // Sites on shared hosts (Behance, Instagram…) are told apart by their path, the rest by host
-  const SHARED_HOSTS = /(^|\.)(behance\.net|dribbble\.com|instagram\.com|pinterest\.[a-z.]+|x\.com|twitter\.com|youtube\.com|vimeo\.com|medium\.com|github\.com|notion\.so|awwwards\.com|framer\.com|linkedin\.com)$/;
+  const SHARED_HOSTS = /(^|\.)(behance\.net|dribbble\.com|instagram\.com|pinterest\.[a-z.]+|x\.com|twitter\.com|youtube\.com|vimeo\.com|medium\.com|github\.com|notion\.so|awwwards\.com|framer\.com|linkedin\.com|cosmos\.so|are\.na)$/;
   const siteKey = u => {
     const hst = host(u).toLowerCase();
     if (!SHARED_HOSTS.test(hst)) return hst;
@@ -457,7 +457,7 @@
     $('#add-cat').hidden = !area;
     $('#add-cat').value = '';
     if (area) {
-      // Graphic or Sound design: one category (the one on screen, if any), or a new one typed below
+      // Graphic, 3D or Sound design: one category (the one on screen, if any), or a new one typed below
       put($('#add-folders'), resCats(area).map(([c]) => h('button', {
         class: 'chip', type: 'button', 'data-id': c, 'aria-pressed': String(RES[area].cat === c),
         onclick: e => { for (const b of $$('.chip', $('#add-folders'))) b.setAttribute('aria-pressed', String(b === e.currentTarget && b.getAttribute('aria-pressed') !== 'true')); },
@@ -550,11 +550,12 @@
     toast('Sacada de Referencias');
   }
 
-  /* ---------- Graphic design and Sound design: resource sites by category ---------- */
-  // One list per area in data.js ("graphic", "sound"). Same idea as references: adding or taking one
+  /* ---------- Graphic, 3D and Sound design: resource sites by category ---------- */
+  // One list per area in data.js ("graphic", "models", "sound"). Same idea as references: adding or taking one
   // out shows here at once and goes up with "Subir" (the robot screenshots new ones).
   const AREAS = {
-    graphic: { label: 'Graphic design', order: ['Mockups', 'Texturas', 'Logos', 'Tipografías', 'Colores', '3D', 'Archivos'] },
+    graphic: { label: 'Graphic design', order: ['Mockups', 'Texturas', 'Logos', 'Tipografías', 'Colores', 'Archivos'] },
+    models: { label: '3D design', order: ['Modelos', 'Texturas', 'Herramientas'] },
     sound: { label: 'Sound design', order: ['Efectos', 'Música', 'Ambientes', 'Voces'] },
   };
   const isArea = t => typeof t === 'string' && Object.prototype.hasOwnProperty.call(AREAS, t);

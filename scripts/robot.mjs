@@ -5,8 +5,8 @@
 // The issue body ends with a ```json block: { adds: [{url, folders}], removes: [id], favs: [{link,
 // name, source, image, cats, desc, folders, at}], folders: {add: [{id, name}], rename: [{id, name}],
 // remove: [id]}, refs: {refId: [folderId]}, resAdds: [{area, url, category}], resRemoves: [{area, id}] }.
-// res* are the resource sites of each area (graphic: mockups, textures, logos, fonts…; sound: sound
-// banks…). Applying it twice changes nothing.
+// res* are the resource sites of each area (graphic: mockups, textures, logos, fonts…; models: 3D
+// models…; sound: sound banks…). Applying it twice changes nothing.
 // Issues titled "Agregar: site.com" or "Sacar: Name" (from before folders) still work.
 // By hand: Actions → Run workflow with a link and prueba=1 (DRY_RUN) saves nothing; the
 // screenshots and the entries go to out/.
@@ -107,7 +107,7 @@ async function main() {
   }
 
   // Resource sites, one list per area in data.js
-  const AREAS = { graphic: { label: 'Graphic design', prefix: 'g-' }, sound: { label: 'Sound design', prefix: 's-' } };
+  const AREAS = { graphic: { label: 'Graphic design', prefix: 'g-' }, models: { label: '3D design', prefix: 'm-' }, sound: { label: 'Sound design', prefix: 's-' } };
   const lists = {};
   for (const area of Object.keys(AREAS)) lists[area] = arr(data[area]).filter(g => g && g.id);
   const isArea = a => typeof a === 'string' && Object.prototype.hasOwnProperty.call(AREAS, a);
@@ -149,7 +149,7 @@ async function main() {
       }
     }
 
-    /* Resource sites by area (Graphic design, Sound design): taken out, or added with one screenshot.
+    /* Resource sites by area (Graphic, 3D and Sound design): taken out, or added with one screenshot.
        graphicAdds/graphicRemoves come from issues opened before Sound design existed. */
     const resRemoves = [...arr(ch.resRemoves), ...arr(ch.graphicRemoves).map(id => ({ area: 'graphic', id }))];
     for (const { area, id } of resRemoves.filter(r => r && isArea(r.area))) {
